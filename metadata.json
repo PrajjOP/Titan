@@ -1,0 +1,6 @@
+{
+  "name": "JEE Note",
+  "description": "Structured JEE study notebook for Maths, Physics, and Chemistry with question tracking, rich sketching and shapes, photo/PDF annotation, and live AI voice tutoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

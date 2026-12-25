@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-jeenote-cf9c7f34-5ed1-42f5-9490-14bbf8437f48</string>
+    <string name="recaptcha_site_key" translatable="false">6Ldg11AuAAAAAIZ1pKFtre4qk3Jj-vzPwWETmT_8</string>
+</resources>

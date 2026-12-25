@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">JEE Note</string>
+    <string name="tagline">Smart Notebook &amp; Question Tracker for Maths, Physics &amp; Chemistry</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="nav_notebook">Notebook</string>
+    <string name="nav_questions">Questions</string>
+    <string name="nav_draw">Draw</string>
+    <string name="nav_tutor">AI Tutor</string>
+    <string name="subject_all">All</string>
+    <string name="subject_maths">Maths</string>
+    <string name="subject_physics">Physics</string>
+    <string name="subject_chemistry">Chemistry</string>
+    <string name="subject_general">General</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="mic_permission_rationale">Microphone access is needed for real-time voice conversations with the Gemini Live JEE Tutor.</string>
+</resources>

@@ -1,0 +1,206 @@
+{
+  "entities": {
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "OneNote-style study note linked to a JEE subject, chapter, and optional sketch annotation",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the study note (1-200 chars)"
+        },
+        "content": {
+          "type": "string",
+          "description": "Note body text (0-50000 chars)"
+        },
+        "subject": {
+          "type": "string",
+          "enum": ["MATHS", "PHYSICS", "CHEMISTRY", "GENERAL"],
+          "description": "Subject category"
+        },
+        "chapter": {
+          "type": "string",
+          "description": "Chapter or topic label (0-120 chars)"
+        },
+        "tags": {
+          "type": "array",
+          "description": "Bounded list of up to 10 tags"
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the note is pinned to the top"
+        },
+        "paperStyle": {
+          "type": "string",
+          "enum": ["BLANK", "RULED", "GRID", "GRAPH", "DOTTED"],
+          "description": "Preferred paper background style"
+        },
+        "sketchFileId": {
+          "type": "string",
+          "description": "Optional local filename referencing attached sketch PNG"
+        },
+        "sketchStrokeCount": {
+          "type": "integer",
+          "description": "Optional number of strokes in attached sketch"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "title", "content", "subject", "chapter", "tags", "pinned", "paperStyle", "createdAt", "updatedAt"]
+    },
+    "JeeQuestion": {
+      "title": "JeeQuestion",
+      "description": "Tracked JEE practice question record organized separately by Maths, Physics, and Chemistry",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID"
+        },
+        "subject": {
+          "type": "string",
+          "enum": ["MATHS", "PHYSICS", "CHEMISTRY"],
+          "description": "JEE subject"
+        },
+        "chapter": {
+          "type": "string",
+          "description": "Chapter name (1-120 chars)"
+        },
+        "title": {
+          "type": "string",
+          "description": "Short question label (1-200 chars)"
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Question statement or notes (0-10000 chars)"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["JEE_MAIN", "JEE_ADV", "PYQ", "MODULE", "MOCK", "OTHER"],
+          "description": "Question source"
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["EASY", "MEDIUM", "HARD"],
+          "description": "Difficulty level"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["SOLVED", "NEEDS_REVISION", "UNSOLVED"],
+          "description": "Completion status"
+        },
+        "mistakeType": {
+          "type": "string",
+          "enum": ["NONE", "CONCEPTUAL", "CALCULATION", "SILLY_ERROR", "TIME_PRESSURE", "FORGOT_FORMULA"],
+          "description": "Mistake classification"
+        },
+        "timeMinutes": {
+          "type": "integer",
+          "description": "Minutes spent solving (0-300)"
+        },
+        "solutionNotes": {
+          "type": "string",
+          "description": "Solution approach and key takeaways (0-20000 chars)"
+        },
+        "bookmarked": {
+          "type": "boolean",
+          "description": "Whether question is bookmarked for revision"
+        },
+        "sketchFileId": {
+          "type": "string",
+          "description": "Optional local filename referencing attached sketch PNG"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "subject", "chapter", "title", "prompt", "source", "difficulty", "status", "mistakeType", "timeMinutes", "solutionNotes", "bookmarked", "createdAt", "updatedAt"]
+    },
+    "SketchRecord": {
+      "title": "SketchRecord",
+      "description": "Metadata for a saved drawing or annotated photo/PDF canvas in the Draw tab",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Sketch title (1-150 chars)"
+        },
+        "subject": {
+          "type": "string",
+          "enum": ["MATHS", "PHYSICS", "CHEMISTRY", "GENERAL"],
+          "description": "Subject tag"
+        },
+        "paperStyle": {
+          "type": "string",
+          "enum": ["BLANK", "RULED", "GRID", "GRAPH", "DOTTED"],
+          "description": "Background paper style"
+        },
+        "localFileName": {
+          "type": "string",
+          "description": "Local PNG filename inside app filesDir"
+        },
+        "hasBackgroundMedia": {
+          "type": "boolean",
+          "description": "Whether sketch annotated an imported photo or PDF"
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["NONE", "PHOTO", "PDF"],
+          "description": "Type of background media annotated"
+        },
+        "strokeCount": {
+          "type": "integer",
+          "description": "Total strokes and shapes drawn (0-50000)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "title", "subject", "paperStyle", "localFileName", "hasBackgroundMedia", "mediaType", "strokeCount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "User-scoped study notes"
+    },
+    "/users/{userId}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/JeeQuestion" },
+      "description": "User-scoped JEE question logs"
+    },
+    "/users/{userId}/sketches/{sketchId}": {
+      "schema": { "$ref": "#/entities/SketchRecord" },
+      "description": "User-scoped drawing and annotation metadata"
+    }
+  }
+}
